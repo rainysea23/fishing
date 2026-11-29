@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-11-29T16:09:29.989706+09:00",
-  "last_changed_at": "2026-11-29T16:09:29.989706+09:00",
-  "updated_at": "2026-11-29T16:09:29.989706+09:00",
+  "last_run_at": "2026-11-29T17:04:58.894585+09:00",
+  "last_changed_at": "2026-11-29T17:04:58.894585+09:00",
+  "updated_at": "2026-11-29T17:04:58.894585+09:00",
   "reservations": {
     "20261101": {
       "date": "20261101",
@@ -2467,8 +2467,8 @@
     },
     "20261201": {
       "date": "20261201",
-      "remaining": 10,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "조금",
       "my_booking": false,
       "companions": [],
@@ -2477,8 +2477,8 @@
     },
     "20261202": {
       "date": "20261202",
-      "remaining": 7,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "무시",
       "my_booking": false,
       "companions": [],
@@ -2487,8 +2487,8 @@
     },
     "20261203": {
       "date": "20261203",
-      "remaining": 13,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "1물",
       "my_booking": false,
       "companions": [],
@@ -2517,8 +2517,8 @@
     },
     "20261206": {
       "date": "20261206",
-      "remaining": 0,
-      "status": "full",
+      "remaining": 1,
+      "status": "available",
       "tide": "4물",
       "my_booking": false,
       "companions": [],
@@ -2527,143 +2527,143 @@
     },
     "20261207": {
       "date": "20261207",
-      "remaining": 19,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "5물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261208": {
       "date": "20261208",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "6물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261209": {
       "date": "20261209",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "7물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261210": {
       "date": "20261210",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "8물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261211": {
       "date": "20261211",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "9물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261212": {
       "date": "20261212",
-      "remaining": 18,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "10물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261213": {
       "date": "20261213",
-      "remaining": 19,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "11물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261214": {
       "date": "20261214",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "12물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261215": {
       "date": "20261215",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "13물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261216": {
       "date": "20261216",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "조금",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261217": {
       "date": "20261217",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "무시",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261218": {
       "date": "20261218",
-      "remaining": 20,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "1물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261219": {
       "date": "20261219",
-      "remaining": 17,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "2물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261220": {
       "date": "20261220",
-      "remaining": 19,
-      "status": "available",
+      "remaining": null,
+      "status": "no_data",
       "tide": "3물",
       "my_booking": false,
       "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
+      "fish": "",
+      "fish_type": ""
     },
     "20261221": {
       "date": "20261221",
