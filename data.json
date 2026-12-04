@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-04T20:08:44.953607+09:00",
-  "last_changed_at": "2026-12-04T09:06:58.352425+09:00",
-  "updated_at": "2026-12-04T20:08:44.953607+09:00",
+  "last_run_at": "2026-12-04T21:01:03.267580+09:00",
+  "last_changed_at": "2026-12-04T21:01:03.267580+09:00",
+  "updated_at": "2026-12-04T21:01:03.267580+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -2167,8 +2167,8 @@
     },
     "20261206": {
       "date": "20261206",
-      "remaining": 0,
-      "status": "full",
+      "remaining": null,
+      "status": "no_data",
       "tide": "4물",
       "my_booking": false,
       "companions": [],
