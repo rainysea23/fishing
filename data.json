@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-06T23:04:10.068453+09:00",
-  "last_changed_at": "2026-12-06T00:03:48.919237+09:00",
-  "updated_at": "2026-12-06T23:04:10.068453+09:00",
+  "last_run_at": "2026-12-07T00:05:46.171177+09:00",
+  "last_changed_at": "2026-12-07T00:05:46.171177+09:00",
+  "updated_at": "2026-12-07T00:05:46.171177+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -2145,16 +2145,6 @@
     }
   },
   "charisma_reservations": {
-    "20261206": {
-      "date": "20261206",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "4물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "광어,우럭",
-      "fish_type": "다운샷,루어,선상,어초,지깅"
-    },
     "20261207": {
       "date": "20261207",
       "remaining": null,
