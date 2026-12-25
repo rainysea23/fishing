@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""지도호·카리스마호 낚시 예약 현황 크롤러 & 캘린더 생성기 & 텔레그램 알림 (가가호 제외)"""
+"""지도호·카리스마호·카리스마2호 낚시 예약 현황 크롤러 & 캘린더 생성기 & 텔레그램 알림 (가가호 제외)"""
 
 import requests
 import urllib3
@@ -27,6 +27,10 @@ JIDO_URL      = f"{JIDO_BASE_URL}/index.php?mid=bk"
 GAGAHO_BASE_URL = "https://gagaho.sunsang24.com"
 GAGAHO_URL     = f"{GAGAHO_BASE_URL}/ship/schedule_fleet"
 CHARISMA_BASE_URL = "https://charisma.sunsang24.com"
+# 2026-12-17 사이트 개편: /ship/schedule → /ship/schedule_fleet (fleet 페이지).
+# 한 페이지에 카리스마호(ship_no 676)·카리스마2호(ship_no 2722) 두 배가 함께 표시되며,
+# 예약이 열리면 li.remain에 "남은자리 N명 예약/ M명"/"예약마감" 표시 + data-schedule_no 부여,
+# 열리기 전에는 data-schedule_no="0". 예약자 이름·어종은 service API(/v1/ship/schedule/{sno}/reservation)로 조회.
 CHARISMA_URL     = f"{CHARISMA_BASE_URL}/ship/schedule_fleet"
 # 하위 호환
 BASE_URL = JIDO_BASE_URL
@@ -51,8 +55,12 @@ MY_NAMES = MY_OWN_NAMES + COMPANION_NAMES
 CHARISMA_MANUAL = {
 }
 
-# 크롤링·달력 표시 범위 — 2027년 6월 말까지 확인 (2026-11-28 요청)
-CRAWL_END_DATE = date(2027, 6, 30)
+# 카리스마2호 수동 지정 (CHARISMA_MANUAL과 동일 형식)
+CHARISMA2_MANUAL = {
+}
+
+# 크롤링·달력 표시 범위 — 2027년 12월 말까지 확인 (2026-12-25 요청)
+CRAWL_END_DATE = date(2027, 12, 31)
 
 
 def get_korean_holidays():
@@ -101,14 +109,20 @@ def get_korean_holidays():
         (2026, 10, 3, "개천절"), (2026, 10, 5, "개천절 대체휴일"),
         (2026, 10, 9, "한글날"),
         (2026, 12, 25, "성탄절"),
-        # 2027 (크롤링 범위 2027-06-30까지 — 6월 이후는 범위 확장 시 추가)
+        # 2027 (크롤링 범위 2027-12-31까지)
         (2027, 1, 1, "신정"),
         (2027, 2, 5, "설날 전날"), (2027, 2, 6, "설날"), (2027, 2, 7, "설날 다음날"),
         (2027, 2, 8, "설날 대체휴일"),
         (2027, 3, 1, "삼일절"),
         (2027, 5, 5, "어린이날"),
         (2027, 5, 13, "부처님오신날"),
-        (2027, 6, 6, "현충일"),
+        (2027, 6, 6, "현충일"), (2027, 6, 7, "현충일 대체휴일"),
+        (2027, 7, 17, "제헌절"),
+        (2027, 8, 15, "광복절"), (2027, 8, 16, "광복절 대체휴일"),
+        (2027, 9, 14, "추석 전날"), (2027, 9, 15, "추석"), (2027, 9, 16, "추석 다음날"),
+        (2027, 10, 3, "개천절"), (2027, 10, 4, "개천절 대체휴일"),
+        (2027, 10, 9, "한글날"), (2027, 10, 11, "한글날 대체휴일"),
+        (2027, 12, 25, "성탄절"), (2027, 12, 27, "성탄절 대체휴일"),
     ]
     for y, m, d, name in entries:
         h[date(y, m, d)] = name
@@ -280,7 +294,9 @@ def crawl_gagaho():
 
 
 def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
-    """SUNSANG24 플랫폼 크롤러 (카리스마호·가가호 공통) — ship_filter 지정 시 해당 선박만 파싱"""
+    """SUNSANG24 플랫폼 크롤러 (카리스마호·카리스마2호·가가호 공통, fleet 페이지 구조)
+    — ship_filter 지정 시 해당 선박 유닛만 파싱 (같은 날짜에 여러 배 표시).
+    예약이 열리기 전엔 data-schedule_no="0"(no_data로 기록 → 오픈 시 알림 발송)."""
     session = requests.Session()
     session.verify = False
     headers = {
@@ -325,7 +341,7 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
                 resp.encoding = "utf-8"
                 soup = BeautifulSoup(resp.text, "lxml")
 
-                # 각 날짜별 테이블 파싱
+                # 날짜별 테이블 (fleet 페이지 — id="dYYYY-MM-DD")
                 day_tables = soup.find_all("table", id=re.compile(r"^d\d{4}-\d{2}-\d{2}$"))
                 if not day_tables:
                     # 200 OK여도 날짜 테이블이 없으면 점검/차단/에러 페이지 — 실패로 처리해 재시도
@@ -336,88 +352,69 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
                     tbl_id = tbl.get("id", "")
                     date_str = tbl_id[1:].replace("-", "")
 
-                    # ship_filter 지정 시 해당 선박 유닛만 선택 (같은 날짜에 여러 배 표시)
-                    target = tbl
-                    if ship_filter:
-                        target = None
-                        for unit in tbl.find_all("table", class_=re.compile(r"ship_unit")):
-                            info_td = unit.find("td", class_="ship_info")
-                            title_div = info_td.find("div", class_="title") if info_td else None
-                            if title_div and ship_filter in title_div.get_text():
-                                target = unit
-                                break
-                        if target is None:
-                            continue  # 해당 선박 운항 없는 날
-
                     # 물때 추출 (날짜 테이블 수준)
                     tide_td = tbl.find("td", class_="date_info2")
                     tide = tide_td.get_text(strip=True) if tide_td else ""
 
-                    # 남은자리/예약마감 추출 (선박 유닛 내부)
-                    remain_li = target.find("li", class_="remain")
-                    remaining = None
-                    status = "no_data"
+                    # 선박 유닛 (같은 날짜에 여러 배 표시 — fleet 페이지)
+                    for unit in tbl.find_all("table", class_=re.compile(r"ship_unit")):
+                        info_td = unit.find("td", class_="ship_info")
+                        title_div = info_td.find("div", class_="title") if info_td else None
+                        title = title_div.get_text(strip=True) if title_div else ""
+                        if ship_filter and ship_filter not in title:
+                            continue  # 다른 선박 유닛
 
-                    if remain_li:
-                        remain_text = remain_li.get_text(strip=True)
-                        shipping_status = remain_li.find("span", class_="shipping_status")
-                        if shipping_status and "END" in shipping_status.get("data-status_code", ""):
+                        # 예약 버튼 — data-schedule_no: 0=미오픈, 양수=오픈
+                        btn = unit.find("button", class_="btn_ship_reservation")
+                        schedule_no = btn.get("data-schedule_no", "0") if btn else "0"
+
+                        # 남은자리/예약마감/기상악화/점검일 등
+                        remain_li = unit.find("li", class_="remain")
+                        remain_text = remain_li.get_text(" ", strip=True) if remain_li else ""
+                        st_span = remain_li.find("span", class_="shipping_status") if remain_li else None
+                        st_code = st_span.get("data-status_code", "") if st_span else ""
+
+                        remaining = None
+                        status = "no_data"
+                        if st_code in ("BAD_WEATHER", "CHECK", "CANCEL"):
+                            pass  # 운항 없음 — no_data 유지 (오픈 시 알림 대상)
+                        elif st_code == "END" or "예약마감" in remain_text:
                             remaining = 0
                             status = "full"
-                        elif shipping_status and shipping_status.get("data-status_code", "") == "CHECK":
-                            pass  # 점검일 — 운항 없음, no_data 유지
-                        else:
-                            blink_span = remain_li.find("span", class_="blink_me")
-                            if blink_span:
+                        elif "남은자리" in remain_text:
+                            nums = re.findall(r'(\d+)명', remain_text)
+                            if nums:
                                 try:
-                                    remaining = int(blink_span.get_text(strip=True).replace("명", ""))
+                                    remaining = int(nums[0])
                                     status = "available" if remaining > 0 else "full"
                                 except ValueError:
-                                    pass
-                            if status == "no_data":
-                                if "예약마감" in remain_text:
-                                    remaining = 0
-                                    status = "full"
-                                elif "남은자리" in remain_text:
-                                    nums = re.findall(r'(\d+)명', remain_text)
-                                    if len(nums) >= 2:
-                                        try:
-                                            remaining = int(nums[0])
-                                            status = "available" if remaining > 0 else "full"
-                                        except ValueError:
-                                            pass
-                                    elif len(nums) == 1:
-                                        try:
-                                            remaining = int(nums[0])
-                                            status = "available" if remaining > 0 else "full"
-                                        except ValueError:
-                                            status = "available"
+                                    status = "available"
 
-                    # 어종·낚시종류 추출 (fishspecies li: '어종 : 광어,우럭 / 생미끼 외수질')
-                    fish = fish_type = ""
-                    fish_li = target.find("li", class_="fishspecies")
-                    if fish_li:
-                        fish_div = fish_li.find("div", id="fish")
-                        if fish_div:
-                            fish = re.sub(r"\s+", " ", fish_div.get_text(strip=True)).strip()
-                        m = re.search(r"/\s*([^/]+)\s*$", fish_li.get_text(" ", strip=True))
-                        if m:
-                            fish_type = re.sub(r"\s+", " ", m.group(1)).strip()
-
-                    # API로 예약자 이름 조회
-                    my_booking = False
-                    companions = []
-                    reservation_detail = target.find("ul", class_="reservation_detail")
-                    if reservation_detail:
-                        schedule_no = reservation_detail.get("data-schedule_no")
-                        if schedule_no:
+                        # 어종·낚시종류 + 예약자 이름 (오픈 일정은 service API로 조회)
+                        fish = fish_type = ""
+                        my_booking = False
+                        companions = []
+                        if schedule_no not in ("0", ""):
                             try:
                                 api_url = f"https://service.sunsang24.com/v1/ship/schedule/{schedule_no}/reservation"
                                 api_resp = session.get(api_url, headers=api_headers, timeout=(5, 10))
                                 if api_resp.status_code == 200:
                                     api_data = api_resp.json()
+                                    # 남은자리·상태 (API 값이 HTML보다 정확)
+                                    rem_num = api_data.get("remain_embarkation_num")
+                                    if rem_num is not None:
+                                        remaining = int(rem_num)
+                                        status = "available" if remaining > 0 else "full"
+                                    elif api_data.get("status_code") == "END":
+                                        remaining = 0
+                                        status = "full"
+                                    # 어종·낚시종류
+                                    fts = [x.get("name", "") for x in (api_data.get("fish_type") or []) if x.get("name")]
+                                    fms = [x.get("name", "") for x in (api_data.get("fishing_method") or []) if x.get("name")]
+                                    fish = ", ".join(fts)
+                                    fish_type = ", ".join(fms)
+                                    # 예약자 이름 (예약완료 + 입금대기 + 예약대기, 취소/취소대기 제외)
                                     res_users = api_data.get("reservation_users", {})
-                                    # 예약완료 + 입금대기 + 예약대기 (취소/취소대기 제외)
                                     all_names = []
                                     for category in ["end", "ready", "awaiter"]:
                                         for user in res_users.get(category, []):
@@ -430,18 +427,18 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
                             except Exception:
                                 pass  # API 호출 실패 시 HTML 기반으로만 판단
 
-                    if date_str not in all_data:
-                        all_data[date_str] = {
-                            "date": date_str,
-                            "remaining": remaining,
-                            "status": status,
-                            "tide": tide,
-                            "my_booking": my_booking,
-                            "companions": companions,
-                            "fish": fish,
-                            "fish_type": fish_type,
-                        }
-                        count += 1
+                        if date_str not in all_data:
+                            all_data[date_str] = {
+                                "date": date_str,
+                                "remaining": remaining,
+                                "status": status,
+                                "tide": tide,
+                                "my_booking": my_booking,
+                                "companions": companions,
+                                "fish": fish,
+                                "fish_type": fish_type,
+                            }
+                            count += 1
 
                 print(f"  [{label}] {ym}: {count}일 (API {api_count}건)")
                 success = True
@@ -460,8 +457,13 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
 
 
 def crawl_charisma():
-    """카리스마호 예약 현황 크롤링 (SUNSANG24 플랫폼 + API 연동)"""
-    return _crawl_sunsang24(CHARISMA_BASE_URL, CHARISMA_URL, "카리스마호")
+    """카리스마호 예약 현황 크롤링 (SUNSANG24 fleet 페이지 + API 연동)"""
+    return _crawl_sunsang24(CHARISMA_BASE_URL, CHARISMA_URL, "카리스마호", ship_filter="카리스마호")
+
+
+def crawl_charisma2():
+    """카리스마2호 예약 현황 크롤링 (카리스마호와 같은 fleet 페이지, 선박 유닛 필터만 다름)"""
+    return _crawl_sunsang24(CHARISMA_BASE_URL, CHARISMA_URL, "카리스마2호", ship_filter="카리스마2호")
 
 
 # ─── HTML 생성 ───────────────────────────────────────────────
@@ -489,8 +491,9 @@ def _boat_row(cls_boat, status_cls, rem, link, my_booking=False, fish=""):
 
 # 선박별 설정 (탭별 달력 생성에 사용)
 BOATS = {
-    "jido":     {"name": "지도호",   "cls": "jido",     "res_url": JIDO_URL},
-    "charisma": {"name": "카리스마호", "cls": "charisma", "res_url": CHARISMA_URL},
+    "jido":      {"name": "지도호",    "cls": "jido",      "res_url": JIDO_URL},
+    "charisma":  {"name": "카리스마호",  "cls": "charisma",  "res_url": CHARISMA_URL},
+    "charisma2": {"name": "카리스마2호", "cls": "charisma2", "res_url": CHARISMA_URL},
 }
 
 
@@ -503,7 +506,7 @@ def _res_link(boat_key, year, month, day):
 
 
 def gen_boat_month(year, month, today, data, boat_key, korean_holidays):
-    """선박별 월 달력 생성 (지도호·가가호·카리스마호 각각 별도 탭)"""
+    """선박별 월 달력 생성 (지도호·카리스마호·카리스마2호 각각 별도 탭)"""
     boat = BOATS[boat_key]
     mn = "1월 2월 3월 4월 5월 6월 7월 8월 9월 10월 11월 12월".split()[month - 1]
     rows = []
@@ -583,7 +586,7 @@ def gen_boat_month(year, month, today, data, boat_key, korean_holidays):
     )
 
 
-def generate_html(jido_data, charisma_data, korean_holidays, last_run_at=None, last_changed_at=None):
+def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, last_run_at=None, last_changed_at=None):
     today = date.today()
     now_kst = datetime.now(KST)
     if last_run_at is None:
@@ -600,8 +603,9 @@ def generate_html(jido_data, charisma_data, korean_holidays, last_run_at=None, l
         return result
 
     avail = {
-        "jido":     holiday_available(jido_data, JIDO_URL),
-        "charisma": holiday_available(charisma_data, CHARISMA_URL),
+        "jido":      holiday_available(jido_data, JIDO_URL),
+        "charisma":  holiday_available(charisma_data, CHARISMA_URL),
+        "charisma2": holiday_available(charisma2_data, CHARISMA_URL),
     }
 
     def make_alert_items(avail_list, res_url):
@@ -624,10 +628,11 @@ def generate_html(jido_data, charisma_data, korean_holidays, last_run_at=None, l
         return "".join(items)
 
     # 선박별 탭: 알림 + 범례 + 6개월 달력
-    TAB_EMOJI = {"jido": "🟢", "charisma": "🔵"}
+    TAB_EMOJI = {"jido": "🟢", "charisma": "🔵", "charisma2": "🟣"}
     TAB_DOT   = {
-        "jido":     ("#c8f0c0", "#81c784"),
-        "charisma": ("#bbdefb", "#64b5f6"),
+        "jido":      ("#c8f0c0", "#81c784"),
+        "charisma":  ("#bbdefb", "#64b5f6"),
+        "charisma2": ("#e1bee7", "#ab47bc"),
     }
 
     def legend_html(boat_key):
@@ -644,8 +649,9 @@ def generate_html(jido_data, charisma_data, korean_holidays, last_run_at=None, l
         )
 
     boat_data = {
-        "jido":     jido_data,
-        "charisma": charisma_data,
+        "jido":      jido_data,
+        "charisma":  charisma_data,
+        "charisma2": charisma2_data,
     }
     boat_months = {key: [] for key in BOATS}
     cur = date(today.year, today.month, 1)
@@ -658,7 +664,7 @@ def generate_html(jido_data, charisma_data, korean_holidays, last_run_at=None, l
         cur = date(y, m, 1)
 
     tab_blocks = []
-    for key in ["jido", "charisma"]:
+    for key in ["jido", "charisma", "charisma2"]:
         alert_html = ""
         if avail[key]:
             alert_html = (
@@ -682,7 +688,7 @@ def generate_html(jido_data, charisma_data, korean_holidays, last_run_at=None, l
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="refresh" content="1800">
-<title>🎣 낚시 예약 현황 — 지도호·카리스마호</title>
+<title>🎣 낚시 예약 현황 — 지도호·카리스마호·카리스마2호</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{font-family:'Malgun Gothic',AppleGothic,sans-serif;background:#eef4eb;padding:12px;color:#333}}
@@ -693,14 +699,17 @@ h1{{text-align:center;color:#1a5e0e;font-size:1.5em;margin:10px 0 4px}}
 .tab-btn{{padding:8px 20px;border:2px solid #ccc;background:#f5f5f5;cursor:pointer;font-size:.9em;font-weight:bold;transition:all .2s;border-radius:8px 8px 0 0;margin:0 2px;color:#666}}
 .tab-btn.active{{background:#1a5e0e;color:#fff;border-color:#1a5e0e}}
 .tab-btn.charisma-tab.active{{background:#0d47a1;border-color:#0d47a1}}
+.tab-btn.charisma2-tab.active{{background:#6a1b9a;border-color:#6a1b9a}}
 .tab-content{{display:none}}
 .tab-content.active{{display:block}}
 .alert{{border-radius:8px;padding:12px 16px;margin:0 auto 10px;max-width:1200px}}
 .alert-jido{{background:#f1f8e9;border:2px solid #558b2f}}
 .alert-charisma{{background:#e3f2fd;border:2px solid #1565c0}}
+.alert-charisma2{{background:#f3e5f5;border:2px solid #6a1b9a}}
 .alert h3{{margin-bottom:8px;font-size:1em}}
 .alert-jido h3{{color:#33691e}}
 .alert-charisma h3{{color:#0d47a1}}
+.alert-charisma2 h3{{color:#4a148c}}
 .alert ul{{list-style:none}}
 .alert li{{padding:3px 0;font-size:.9em}}
 .alert a{{color:#bf360c;font-weight:bold;text-decoration:none}}
@@ -742,6 +751,9 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 .charisma.avail{{background:#bbdefb;color:#0d47a1}}
 .charisma.full{{background:#ffcdd2;color:#b71c1c}}
 .charisma.empty{{background:#f0f0f0;color:#aaa}}
+.charisma2.avail{{background:#e1bee7;color:#4a148c}}
+.charisma2.full{{background:#ffcdd2;color:#b71c1c}}
+.charisma2.empty{{background:#f0f0f0;color:#aaa}}
 .legend{{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px;max-width:900px}}
 .legend-item{{display:flex;align-items:center;gap:4px;font-size:.78em}}
 .dot{{width:12px;height:12px;border-radius:3px;display:inline-block}}
@@ -758,15 +770,16 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 </style>
 </head>
 <body>
-<h1>🎣 낚시 예약 현황 — 지도호·카리스마호</h1>
+<h1>🎣 낚시 예약 현황 — 지도호·카리스마호·카리스마2호</h1>
 <p class="subtitle">
   <a href="{JIDO_URL}" target="_blank">지도호 예약 페이지 ↗</a>
   &nbsp;|&nbsp;
-  <a href="{CHARISMA_URL}" target="_blank">카리스마호 예약 페이지 ↗</a>
+  <a href="{CHARISMA_URL}" target="_blank">카리스마호·카리스마2호 예약 페이지 ↗</a>
 </p>
 <div class="tabs">
   <button class="tab-btn jido-tab active" onclick="switchTab('jido')">🟢 지도호</button>
   <button class="tab-btn charisma-tab" onclick="switchTab('charisma')">🔵 카리스마호</button>
+  <button class="tab-btn charisma2-tab" onclick="switchTab('charisma2')">🟣 카리스마2호</button>
 </div>
 {tabs_html}
 <p class="foot">
@@ -974,12 +987,14 @@ def main():
     old_data_json      = {}
     old_jido           = {}
     old_charisma       = {}
+    old_charisma2      = {}
     if os.path.exists("data.json"):
         try:
             with open("data.json", encoding="utf-8") as f:
                 old_data_json = json.load(f)
                 old_jido = old_data_json.get("reservations", {})
                 old_charisma = old_data_json.get("charisma_reservations", {})
+                old_charisma2 = old_data_json.get("charisma2_reservations", {})
         except Exception:
             pass
 
@@ -993,12 +1008,15 @@ def main():
         jido_data = crawl_reservations()
     print("=== 카리스마호 크롤링 ===")
     charisma_data = crawl_charisma()
+    print("=== 카리스마2호 크롤링 ===")
+    charisma2_data = crawl_charisma2()
 
     # 빈/불완전 크롤링 가드 — 기존 데이터가 있는데 새 결과가 크게 줄었으면 기존 데이터 유지
     # (사이트 점검·차단으로 빈 응답이 와도 정상 페이지를 빈 데이터로 덮어쓰지 않도록)
     for label, new_data, old_data in [
         ("지도호", jido_data, old_jido),
         ("카리스마호", charisma_data, old_charisma),
+        ("카리스마2호", charisma2_data, old_charisma2),
     ]:
         if old_data and len(new_data) < len(old_data) // 2:
             print(f"  [{label}] 크롤링 결과 비정상 ({len(new_data)}일) — 기존 데이터({len(old_data)}일) 유지",
@@ -1007,25 +1025,30 @@ def main():
             for k, v in old_data.items():
                 new_data.setdefault(k, v)
 
-    # 카리스마호 수동 지정 병합 (API 인증 불가 대응)
-    for ds, manual in CHARISMA_MANUAL.items():
-        if ds in charisma_data:
-            if "my_booking" in manual:
-                charisma_data[ds]["my_booking"] = manual["my_booking"]
-            if "companions" in manual:
-                charisma_data[ds]["companions"] = manual["companions"]
-        else:
-            charisma_data[ds] = {
-                "date": ds, "remaining": None, "status": "no_data",
-                "tide": "", "my_booking": manual.get("my_booking", False),
-                "companions": manual.get("companions", []),
-                "_manual": True,
-            }
+    # 수동 지정 병합 (API 인증 불가 대응)
+    def merge_manual(data, manual):
+        for ds, m in manual.items():
+            if ds in data:
+                if "my_booking" in m:
+                    data[ds]["my_booking"] = m["my_booking"]
+                if "companions" in m:
+                    data[ds]["companions"] = m["companions"]
+            else:
+                data[ds] = {
+                    "date": ds, "remaining": None, "status": "no_data",
+                    "tide": "", "my_booking": m.get("my_booking", False),
+                    "companions": m.get("companions", []),
+                    "_manual": True,
+                }
+
+    merge_manual(charisma_data, CHARISMA_MANUAL)
+    merge_manual(charisma2_data, CHARISMA2_MANUAL)
 
     kr_holidays = get_korean_holidays()
     now_kst = datetime.now(KST)
 
-    changed = jido_data != old_jido or charisma_data != old_charisma
+    changed = (jido_data != old_jido or charisma_data != old_charisma
+               or charisma2_data != old_charisma2)
     if changed or not old_data_json.get("last_changed_at"):
         last_changed_at = now_kst
     else:
@@ -1044,13 +1067,14 @@ def main():
                 "updated_at":             now_kst.isoformat(),
                 "reservations":           jido_data,
                 "charisma_reservations":  charisma_data,
+                "charisma2_reservations": charisma2_data,
             },
             f,
             ensure_ascii=False,
             indent=2,
         )
 
-    html = generate_html(jido_data, charisma_data, kr_holidays,
+    html = generate_html(jido_data, charisma_data, charisma2_data, kr_holidays,
                          last_run_at=now_kst, last_changed_at=last_changed_at)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
@@ -1058,6 +1082,7 @@ def main():
 
     notify_changes(jido_data, old_jido, kr_holidays, label="지도호", res_url=JIDO_URL)
     notify_changes(charisma_data, old_charisma, kr_holidays, label="카리스마호", res_url=CHARISMA_URL)
+    notify_changes(charisma2_data, old_charisma2, kr_holidays, label="카리스마2호", res_url=CHARISMA_URL)
 
 
 if __name__ == "__main__":
