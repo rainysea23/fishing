@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""지도호·카리스마호·카리스마2호 낚시 예약 현황 크롤러 & 캘린더 생성기 & 텔레그램 알림 (가가호 제외)"""
+"""지도호·가가호·카리스마호·카리스마2호 낚시 예약 현황 크롤러 & 캘린더 생성기 & 텔레그램 알림"""
 
 import requests
 import urllib3
@@ -21,9 +21,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 JIDO_BASE_URL = "http://www.newjidoho.com"
 JIDO_URL      = f"{JIDO_BASE_URL}/index.php?mid=bk"
-# 가가호 제외 (2026-09-25) — 크롤링·캘린더 표시·텔레그램 알림 모두 중단.
-# 재포함 시: 아래 상수 유지 + crawl_gagaho() 유지 → main()의 크롤 호출·가드·changed·
-# notify_changes와 generate_html()의 BOATS/avail/TAB_*/boat_data/탭 루프/제목·링크 복원 필요
+# 가가호 재포함 (2026-12-26) — 크롤링·캘린더 표시·텔레그램 알림 모두 활성화.
+# data.json 키는 gagaho_reservations. 사이트는 항상 fleet 페이지였음(ship_filter="가가호").
 GAGAHO_BASE_URL = "https://gagaho.sunsang24.com"
 GAGAHO_URL     = f"{GAGAHO_BASE_URL}/ship/schedule_fleet"
 CHARISMA_BASE_URL = "https://charisma.sunsang24.com"
@@ -288,8 +287,7 @@ def crawl_reservations():
 
 
 def crawl_gagaho():
-    """가가호 예약 현황 크롤링 (SUNSANG24 플랫폼 + API 연동, 가가호 선박만 필터링)
-    — 가가호 제외(2026-09-25)로 현재 미사용. 재포함 시 main()에서 호출만 복원."""
+    """가가호 예약 현황 크롤링 (SUNSANG24 플랫폼 + API 연동, 가가호 선박만 필터링)"""
     return _crawl_sunsang24(GAGAHO_BASE_URL, GAGAHO_URL, "가가호", ship_filter="가가호")
 
 
@@ -492,6 +490,7 @@ def _boat_row(cls_boat, status_cls, rem, link, my_booking=False, fish=""):
 # 선박별 설정 (탭별 달력 생성에 사용)
 BOATS = {
     "jido":      {"name": "지도호",    "cls": "jido",      "res_url": JIDO_URL},
+    "gagaho":    {"name": "가가호",    "cls": "gagaho",    "res_url": GAGAHO_URL},
     "charisma":  {"name": "카리스마호",  "cls": "charisma",  "res_url": CHARISMA_URL},
     "charisma2": {"name": "카리스마2호", "cls": "charisma2", "res_url": CHARISMA_URL},
 }
@@ -506,7 +505,7 @@ def _res_link(boat_key, year, month, day):
 
 
 def gen_boat_month(year, month, today, data, boat_key, korean_holidays):
-    """선박별 월 달력 생성 (지도호·카리스마호·카리스마2호 각각 별도 탭)"""
+    """선박별 월 달력 생성 (지도호·가가호·카리스마호·카리스마2호 각각 별도 탭)"""
     boat = BOATS[boat_key]
     mn = "1월 2월 3월 4월 5월 6월 7월 8월 9월 10월 11월 12월".split()[month - 1]
     rows = []
@@ -586,7 +585,7 @@ def gen_boat_month(year, month, today, data, boat_key, korean_holidays):
     )
 
 
-def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, last_run_at=None, last_changed_at=None):
+def generate_html(jido_data, gagaho_data, charisma_data, charisma2_data, korean_holidays, last_run_at=None, last_changed_at=None):
     today = date.today()
     now_kst = datetime.now(KST)
     if last_run_at is None:
@@ -604,6 +603,7 @@ def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, las
 
     avail = {
         "jido":      holiday_available(jido_data, JIDO_URL),
+        "gagaho":    holiday_available(gagaho_data, GAGAHO_URL),
         "charisma":  holiday_available(charisma_data, CHARISMA_URL),
         "charisma2": holiday_available(charisma2_data, CHARISMA_URL),
     }
@@ -628,9 +628,10 @@ def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, las
         return "".join(items)
 
     # 선박별 탭: 알림 + 범례 + 6개월 달력
-    TAB_EMOJI = {"jido": "🟢", "charisma": "🔵", "charisma2": "🟣"}
+    TAB_EMOJI = {"jido": "🟢", "gagaho": "🟠", "charisma": "🔵", "charisma2": "🟣"}
     TAB_DOT   = {
         "jido":      ("#c8f0c0", "#81c784"),
+        "gagaho":    ("#ffe0b2", "#ffb74d"),
         "charisma":  ("#bbdefb", "#64b5f6"),
         "charisma2": ("#e1bee7", "#ab47bc"),
     }
@@ -650,6 +651,7 @@ def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, las
 
     boat_data = {
         "jido":      jido_data,
+        "gagaho":    gagaho_data,
         "charisma":  charisma_data,
         "charisma2": charisma2_data,
     }
@@ -664,7 +666,7 @@ def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, las
         cur = date(y, m, 1)
 
     tab_blocks = []
-    for key in ["jido", "charisma", "charisma2"]:
+    for key in ["jido", "gagaho", "charisma", "charisma2"]:
         alert_html = ""
         if avail[key]:
             alert_html = (
@@ -688,7 +690,7 @@ def generate_html(jido_data, charisma_data, charisma2_data, korean_holidays, las
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="refresh" content="1800">
-<title>🎣 낚시 예약 현황 — 지도호·카리스마호·카리스마2호</title>
+<title>🎣 낚시 예약 현황 — 지도호·가가호·카리스마호·카리스마2호</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{font-family:'Malgun Gothic',AppleGothic,sans-serif;background:#eef4eb;padding:12px;color:#333}}
@@ -698,16 +700,19 @@ h1{{text-align:center;color:#1a5e0e;font-size:1.5em;margin:10px 0 4px}}
 .tabs{{display:flex;justify-content:center;gap:0;max-width:600px;margin:0 auto 8px}}
 .tab-btn{{padding:8px 20px;border:2px solid #ccc;background:#f5f5f5;cursor:pointer;font-size:.9em;font-weight:bold;transition:all .2s;border-radius:8px 8px 0 0;margin:0 2px;color:#666}}
 .tab-btn.active{{background:#1a5e0e;color:#fff;border-color:#1a5e0e}}
+.tab-btn.gagaho-tab.active{{background:#e65100;border-color:#e65100}}
 .tab-btn.charisma-tab.active{{background:#0d47a1;border-color:#0d47a1}}
 .tab-btn.charisma2-tab.active{{background:#6a1b9a;border-color:#6a1b9a}}
 .tab-content{{display:none}}
 .tab-content.active{{display:block}}
 .alert{{border-radius:8px;padding:12px 16px;margin:0 auto 10px;max-width:1200px}}
 .alert-jido{{background:#f1f8e9;border:2px solid #558b2f}}
+.alert-gagaho{{background:#fff3e0;border:2px solid #e65100}}
 .alert-charisma{{background:#e3f2fd;border:2px solid #1565c0}}
 .alert-charisma2{{background:#f3e5f5;border:2px solid #6a1b9a}}
 .alert h3{{margin-bottom:8px;font-size:1em}}
 .alert-jido h3{{color:#33691e}}
+.alert-gagaho h3{{color:#bf360c}}
 .alert-charisma h3{{color:#0d47a1}}
 .alert-charisma2 h3{{color:#4a148c}}
 .alert ul{{list-style:none}}
@@ -748,6 +753,9 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 .jido.avail{{background:#c8f0c0;color:#1b5e20}}
 .jido.full{{background:#ffcdd2;color:#b71c1c}}
 .jido.empty{{background:#f0f0f0;color:#aaa}}
+.gagaho.avail{{background:#ffe0b2;color:#e65100}}
+.gagaho.full{{background:#ffcdd2;color:#b71c1c}}
+.gagaho.empty{{background:#f0f0f0;color:#aaa}}
 .charisma.avail{{background:#bbdefb;color:#0d47a1}}
 .charisma.full{{background:#ffcdd2;color:#b71c1c}}
 .charisma.empty{{background:#f0f0f0;color:#aaa}}
@@ -770,14 +778,17 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 </style>
 </head>
 <body>
-<h1>🎣 낚시 예약 현황 — 지도호·카리스마호·카리스마2호</h1>
+<h1>🎣 낚시 예약 현황 — 지도호·가가호·카리스마호·카리스마2호</h1>
 <p class="subtitle">
   <a href="{JIDO_URL}" target="_blank">지도호 예약 페이지 ↗</a>
+  &nbsp;|&nbsp;
+  <a href="{GAGAHO_URL}" target="_blank">가가호 예약 페이지 ↗</a>
   &nbsp;|&nbsp;
   <a href="{CHARISMA_URL}" target="_blank">카리스마호·카리스마2호 예약 페이지 ↗</a>
 </p>
 <div class="tabs">
   <button class="tab-btn jido-tab active" onclick="switchTab('jido')">🟢 지도호</button>
+  <button class="tab-btn gagaho-tab" onclick="switchTab('gagaho')">🟠 가가호</button>
   <button class="tab-btn charisma-tab" onclick="switchTab('charisma')">🔵 카리스마호</button>
   <button class="tab-btn charisma2-tab" onclick="switchTab('charisma2')">🟣 카리스마2호</button>
 </div>
@@ -986,6 +997,7 @@ def main():
     # 이전 데이터 로드
     old_data_json      = {}
     old_jido           = {}
+    old_gagaho         = {}
     old_charisma       = {}
     old_charisma2      = {}
     if os.path.exists("data.json"):
@@ -993,6 +1005,7 @@ def main():
             with open("data.json", encoding="utf-8") as f:
                 old_data_json = json.load(f)
                 old_jido = old_data_json.get("reservations", {})
+                old_gagaho = old_data_json.get("gagaho_reservations", {})
                 old_charisma = old_data_json.get("charisma_reservations", {})
                 old_charisma2 = old_data_json.get("charisma2_reservations", {})
         except Exception:
@@ -1006,6 +1019,8 @@ def main():
     else:
         print("=== 지도호 크롤링 ===")
         jido_data = crawl_reservations()
+    print("=== 가가호 크롤링 ===")
+    gagaho_data = crawl_gagaho()
     print("=== 카리스마호 크롤링 ===")
     charisma_data = crawl_charisma()
     print("=== 카리스마2호 크롤링 ===")
@@ -1015,6 +1030,7 @@ def main():
     # (사이트 점검·차단으로 빈 응답이 와도 정상 페이지를 빈 데이터로 덮어쓰지 않도록)
     for label, new_data, old_data in [
         ("지도호", jido_data, old_jido),
+        ("가가호", gagaho_data, old_gagaho),
         ("카리스마호", charisma_data, old_charisma),
         ("카리스마2호", charisma2_data, old_charisma2),
     ]:
@@ -1047,8 +1063,8 @@ def main():
     kr_holidays = get_korean_holidays()
     now_kst = datetime.now(KST)
 
-    changed = (jido_data != old_jido or charisma_data != old_charisma
-               or charisma2_data != old_charisma2)
+    changed = (jido_data != old_jido or gagaho_data != old_gagaho
+               or charisma_data != old_charisma or charisma2_data != old_charisma2)
     if changed or not old_data_json.get("last_changed_at"):
         last_changed_at = now_kst
     else:
@@ -1066,6 +1082,7 @@ def main():
                 "last_changed_at":        last_changed_at.isoformat(),
                 "updated_at":             now_kst.isoformat(),
                 "reservations":           jido_data,
+                "gagaho_reservations":    gagaho_data,
                 "charisma_reservations":  charisma_data,
                 "charisma2_reservations": charisma2_data,
             },
@@ -1074,13 +1091,14 @@ def main():
             indent=2,
         )
 
-    html = generate_html(jido_data, charisma_data, charisma2_data, kr_holidays,
+    html = generate_html(jido_data, gagaho_data, charisma_data, charisma2_data, kr_holidays,
                          last_run_at=now_kst, last_changed_at=last_changed_at)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
     print("index.html 생성 완료")
 
     notify_changes(jido_data, old_jido, kr_holidays, label="지도호", res_url=JIDO_URL)
+    notify_changes(gagaho_data, old_gagaho, kr_holidays, label="가가호", res_url=GAGAHO_URL)
     notify_changes(charisma_data, old_charisma, kr_holidays, label="카리스마호", res_url=CHARISMA_URL)
     notify_changes(charisma2_data, old_charisma2, kr_holidays, label="카리스마2호", res_url=CHARISMA_URL)
 

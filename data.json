@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-26T14:08:17.771042+09:00",
-  "last_changed_at": "2026-12-26T00:01:27.469030+09:00",
-  "updated_at": "2026-12-26T14:08:17.771042+09:00",
+  "last_run_at": "2026-12-26T14:51:46.002325+09:00",
+  "last_changed_at": "2026-12-26T14:51:46.002325+09:00",
+  "updated_at": "2026-12-26T14:51:46.002325+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -3972,6 +3972,378 @@
       "companions": [],
       "fish": "",
       "fish_type": ""
+    }
+  },
+  "gagaho_reservations": {
+    "20261226": {
+      "date": "20261226",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "9물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20261227": {
+      "date": "20261227",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "10물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20261228": {
+      "date": "20261228",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "11물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20261229": {
+      "date": "20261229",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "12물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20261230": {
+      "date": "20261230",
+      "remaining": 0,
+      "status": "full",
+      "tide": "13물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20261231": {
+      "date": "20261231",
+      "remaining": 0,
+      "status": "full",
+      "tide": "조금",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270101": {
+      "date": "20270101",
+      "remaining": 0,
+      "status": "full",
+      "tide": "무시",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270102": {
+      "date": "20270102",
+      "remaining": 0,
+      "status": "full",
+      "tide": "1물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270103": {
+      "date": "20270103",
+      "remaining": 0,
+      "status": "full",
+      "tide": "2물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270104": {
+      "date": "20270104",
+      "remaining": 19,
+      "status": "available",
+      "tide": "3물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270105": {
+      "date": "20270105",
+      "remaining": 21,
+      "status": "available",
+      "tide": "4물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270106": {
+      "date": "20270106",
+      "remaining": 21,
+      "status": "available",
+      "tide": "5물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270107": {
+      "date": "20270107",
+      "remaining": 21,
+      "status": "available",
+      "tide": "6물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270108": {
+      "date": "20270108",
+      "remaining": 21,
+      "status": "available",
+      "tide": "7물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270109": {
+      "date": "20270109",
+      "remaining": 21,
+      "status": "available",
+      "tide": "8물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270110": {
+      "date": "20270110",
+      "remaining": 21,
+      "status": "available",
+      "tide": "9물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270111": {
+      "date": "20270111",
+      "remaining": 21,
+      "status": "available",
+      "tide": "10물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270112": {
+      "date": "20270112",
+      "remaining": 21,
+      "status": "available",
+      "tide": "11물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270113": {
+      "date": "20270113",
+      "remaining": 21,
+      "status": "available",
+      "tide": "12물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270114": {
+      "date": "20270114",
+      "remaining": 21,
+      "status": "available",
+      "tide": "13물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270115": {
+      "date": "20270115",
+      "remaining": 21,
+      "status": "available",
+      "tide": "조금",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270116": {
+      "date": "20270116",
+      "remaining": 21,
+      "status": "available",
+      "tide": "무시",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270117": {
+      "date": "20270117",
+      "remaining": 19,
+      "status": "available",
+      "tide": "1물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270118": {
+      "date": "20270118",
+      "remaining": 20,
+      "status": "available",
+      "tide": "2물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270119": {
+      "date": "20270119",
+      "remaining": 21,
+      "status": "available",
+      "tide": "3물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270120": {
+      "date": "20270120",
+      "remaining": 21,
+      "status": "available",
+      "tide": "4물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270121": {
+      "date": "20270121",
+      "remaining": 21,
+      "status": "available",
+      "tide": "5물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270122": {
+      "date": "20270122",
+      "remaining": 21,
+      "status": "available",
+      "tide": "6물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270123": {
+      "date": "20270123",
+      "remaining": 21,
+      "status": "available",
+      "tide": "7물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270124": {
+      "date": "20270124",
+      "remaining": 21,
+      "status": "available",
+      "tide": "8물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270125": {
+      "date": "20270125",
+      "remaining": 21,
+      "status": "available",
+      "tide": "9물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270126": {
+      "date": "20270126",
+      "remaining": 21,
+      "status": "available",
+      "tide": "10물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270127": {
+      "date": "20270127",
+      "remaining": 21,
+      "status": "available",
+      "tide": "11물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270128": {
+      "date": "20270128",
+      "remaining": 21,
+      "status": "available",
+      "tide": "12물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270129": {
+      "date": "20270129",
+      "remaining": 21,
+      "status": "available",
+      "tide": "13물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270130": {
+      "date": "20270130",
+      "remaining": 21,
+      "status": "available",
+      "tide": "조금",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
+    },
+    "20270131": {
+      "date": "20270131",
+      "remaining": 21,
+      "status": "available",
+      "tide": "무시",
+      "my_booking": false,
+      "companions": [],
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
     }
   },
   "charisma_reservations": {
