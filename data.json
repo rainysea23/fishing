@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-26T18:00:58.496716+09:00",
-  "last_changed_at": "2026-12-26T14:51:46.002325+09:00",
-  "updated_at": "2026-12-26T18:00:58.496716+09:00",
+  "last_run_at": "2026-12-26T18:59:40.083578+09:00",
+  "last_changed_at": "2026-12-26T18:59:40.083578+09:00",
+  "updated_at": "2026-12-26T18:59:40.083578+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -4027,13 +4027,13 @@
     },
     "20261231": {
       "date": "20261231",
-      "remaining": 0,
-      "status": "full",
+      "remaining": 1,
+      "status": "available",
       "tide": "조금",
       "my_booking": false,
       "companions": [],
-      "fish": "",
-      "fish_type": ""
+      "fish": "주꾸미, 낙지",
+      "fish_type": "루어, 선상"
     },
     "20270101": {
       "date": "20270101",
@@ -4197,7 +4197,7 @@
     },
     "20270117": {
       "date": "20270117",
-      "remaining": 19,
+      "remaining": 21,
       "status": "available",
       "tide": "1물",
       "my_booking": false,
