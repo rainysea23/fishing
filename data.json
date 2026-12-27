@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-27T23:05:10.278898+09:00",
-  "last_changed_at": "2026-12-27T09:49:36.930073+09:00",
-  "updated_at": "2026-12-27T23:05:10.278898+09:00",
+  "last_run_at": "2026-12-28T00:06:14.865426+09:00",
+  "last_changed_at": "2026-12-28T00:06:14.865426+09:00",
+  "updated_at": "2026-12-28T00:06:14.865426+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -3975,16 +3975,6 @@
     }
   },
   "gagaho_reservations": {
-    "20261227": {
-      "date": "20261227",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "10물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
     "20261228": {
       "date": "20261228",
       "remaining": null,
@@ -5227,16 +5217,6 @@
     }
   },
   "charisma_reservations": {
-    "20261227": {
-      "date": "20261227",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "10물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
     "20261228": {
       "date": "20261228",
       "remaining": null,
@@ -8929,16 +8909,6 @@
     }
   },
   "charisma2_reservations": {
-    "20261227": {
-      "date": "20261227",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "10물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
     "20261228": {
       "date": "20261228",
       "remaining": null,
