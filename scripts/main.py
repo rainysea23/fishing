@@ -504,9 +504,10 @@ def _res_link(boat_key, year, month, day):
     return f"{res_url}&year={year}&month={month:02d}&day={day:02d}&mode=list#list"
 
 
-def gen_boat_month(year, month, today, data, boat_key, korean_holidays):
-    """선박별 월 달력 생성 (지도호·가가호·카리스마호·카리스마2호 각각 별도 탭)"""
-    boat = BOATS[boat_key]
+def gen_boat_month(year, month, today, boat_datas, korean_holidays):
+    """월 달력 생성 — boat_datas: [(boat_key, data), ...] 탭에 표시할 배 목록.
+    카리스마 통합 탭은 [('charisma', …), ('charisma2', …)] 2개를 넘겨
+    날짜 셀에 배 2줄을 위아래로 함께 표시한다 (2026-12-29 요청)."""
     mn = "1월 2월 3월 4월 5월 6월 7월 8월 9월 10월 11월 12월".split()[month - 1]
     rows = []
     for week in calendar.monthcalendar(year, month):
@@ -528,45 +529,51 @@ def gen_boat_month(year, month, today, data, boat_key, korean_holidays):
             if is_sun:              cls += " sun"
             if is_pub and not is_sun: cls += " hday"
 
-            rem = status_cls = tide = ""
-            my_booking = False
+            tide = ""
+            any_mine = False
             companions = []
-            fish = ""
-            if ds in data:
-                info = data[ds]
-                my_booking = info.get("my_booking", False)
-                companions = info.get("companions", [])
-                fish = info.get("fish", "")
-                if d >= today:
-                    st = info["status"]
-                    if st == "full":
-                        rem, status_cls = "마감", "full"
-                    elif st == "available":
-                        rem = f"{info['remaining']}명" if info["remaining"] is not None else "가능"
-                        status_cls = "avail"
+            boat_rows = []
+            for boat_key, data in boat_datas:
+                boat = BOATS[boat_key]
+                rem = status_cls = ""
+                my_booking = False
+                fish = ""
+                if ds in data:
+                    info = data[ds]
+                    my_booking = info.get("my_booking", False)
+                    fish = info.get("fish", "")
+                    if d >= today:
+                        st = info["status"]
+                        if st == "full":
+                            rem, status_cls = "마감", "full"
+                        elif st == "available":
+                            rem = f"{info['remaining']}명" if info["remaining"] is not None else "가능"
+                            status_cls = "avail"
+                        else:
+                            status_cls = "empty"
                     else:
                         status_cls = "empty"
-                    tide = info.get("tide", "")
+                    tide = tide or info.get("tide", "")
+                    companions.extend(info.get("companions", []))
                 else:
                     status_cls = "empty"
-            else:
-                status_cls = "empty"
 
-            if my_booking: cls += " mine"
+                if my_booking:
+                    any_mine = True
+                boat_rows.append(
+                    _boat_row(boat["cls"], status_cls, rem,
+                              _res_link(boat_key, year, month, day), my_booking, fish)
+                )
+
+            if any_mine: cls += " mine"
 
             tide_html      = f'<span class="tide">{tide}</span>' if tide else ""
             hname_html     = f'<span class="hname">{hname}</span>' if hname else ""
             companion_html = "".join(f'<span class="companion">{c}</span>' for c in companions)
 
-            if d < today:
-                boats_html = ""
-            else:
-                boats_html = (
-                    '<div class="boats">'
-                    + _boat_row(boat["cls"], status_cls, rem, _res_link(boat_key, year, month, day),
-                                my_booking, fish)
-                    + '</div>'
-                )
+            boats_html = ""
+            if d >= today:
+                boats_html = '<div class="boats">' + "".join(boat_rows) + '</div>'
 
             cells.append(
                 f'<td><div class="cell {cls}" data-date="{ds}">'
@@ -627,7 +634,13 @@ def generate_html(jido_data, gagaho_data, charisma_data, charisma2_data, korean_
             )
         return "".join(items)
 
-    # 선박별 탭: 알림 + 범례 + 6개월 달력
+    # 탭 구성: 카리스마호·카리스마2호는 같은 사이트 fleet 페이지에서 함께 모니터링되므로
+    # 통합 탭 하나에 묶고, 날짜 셀에 두 배를 위아래로 나란히 표시 (2026-12-29 요청)
+    TABS = {
+        "jido":     ["jido"],
+        "gagaho":   ["gagaho"],
+        "charisma": ["charisma", "charisma2"],
+    }
     TAB_EMOJI = {"jido": "🟢", "gagaho": "🟠", "charisma": "🔵", "charisma2": "🟣"}
     TAB_DOT   = {
         "jido":      ("#c8f0c0", "#81c784"),
@@ -636,11 +649,13 @@ def generate_html(jido_data, gagaho_data, charisma_data, charisma2_data, korean_
         "charisma2": ("#e1bee7", "#ab47bc"),
     }
 
-    def legend_html(boat_key):
-        bg, bd = TAB_DOT[boat_key]
+    def legend_html(boat_keys):
+        items = "".join(
+            f'<div class="legend-item"><span class="dot" style="background:{TAB_DOT[bk][0]};border:1px solid {TAB_DOT[bk][1]}"></span>{BOATS[bk]["name"]} 예약가능</div>'
+            for bk in boat_keys
+        )
         return (
-            f'<div class="legend">'
-            f'<div class="legend-item"><span class="dot" style="background:{bg};border:1px solid {bd}"></span>{BOATS[boat_key]["name"]} 예약가능</div>'
+            f'<div class="legend">{items}'
             f'<div class="legend-item"><span class="dot" style="background:#ffcdd2;border:1px solid #ef9a9a"></span>마감</div>'
             f'<div class="legend-item"><span class="dot" style="background:#fff9c4;border:2px solid #f9a825"></span>오늘</div>'
             f'<div class="legend-item"><span class="dot" style="background:#e8eaf6;border:2px solid #3949ab"></span>내 예약</div>'
@@ -655,30 +670,34 @@ def generate_html(jido_data, gagaho_data, charisma_data, charisma2_data, korean_
         "charisma":  charisma_data,
         "charisma2": charisma2_data,
     }
-    boat_months = {key: [] for key in BOATS}
+    boat_months = {key: [] for key in TABS}
     cur = date(today.year, today.month, 1)
     while cur <= CRAWL_END_DATE:
-        for key, data in boat_data.items():
-            boat_months[key].append(gen_boat_month(cur.year, cur.month, today, data, key, korean_holidays))
+        for key, boat_keys in TABS.items():
+            boat_months[key].append(gen_boat_month(
+                cur.year, cur.month, today,
+                [(bk, boat_data[bk]) for bk in boat_keys],
+                korean_holidays))
         m = cur.month + 1
         y = cur.year + (m - 1) // 12
         m = ((m - 1) % 12) + 1
         cur = date(y, m, 1)
 
     tab_blocks = []
-    for key in ["jido", "gagaho", "charisma", "charisma2"]:
+    for key, boat_keys in TABS.items():
         alert_html = ""
-        if avail[key]:
-            alert_html = (
-                f'<div class="alert alert-{key}">'
-                f'<h3>{TAB_EMOJI[key]} {BOATS[key]["name"]} 휴일·주말 빈자리</h3>'
-                f'<ul>{make_alert_items(avail[key], BOATS[key]["res_url"])}</ul></div>'
-            )
+        for bk in boat_keys:
+            if avail[bk]:
+                alert_html += (
+                    f'<div class="alert alert-{bk}">'
+                    f'<h3>{TAB_EMOJI[bk]} {BOATS[bk]["name"]} 휴일·주말 빈자리</h3>'
+                    f'<ul>{make_alert_items(avail[bk], BOATS[bk]["res_url"])}</ul></div>'
+                )
         active = " active" if key == "jido" else ""
         tab_blocks.append(
             f'<div id="tab-{key}" class="tab-content{active}">'
             f'{alert_html}'
-            f'{legend_html(key)}'
+            f'{legend_html(boat_keys)}'
             f'<div class="months">{"".join(boat_months[key])}</div>'
             f'</div><!-- end tab-{key} -->'
         )
@@ -702,7 +721,6 @@ h1{{text-align:center;color:#1a5e0e;font-size:1.5em;margin:10px 0 4px}}
 .tab-btn.active{{background:#1a5e0e;color:#fff;border-color:#1a5e0e}}
 .tab-btn.gagaho-tab.active{{background:#e65100;border-color:#e65100}}
 .tab-btn.charisma-tab.active{{background:#0d47a1;border-color:#0d47a1}}
-.tab-btn.charisma2-tab.active{{background:#6a1b9a;border-color:#6a1b9a}}
 .tab-content{{display:none}}
 .tab-content.active{{display:block}}
 .alert{{border-radius:8px;padding:12px 16px;margin:0 auto 10px;max-width:1200px}}
@@ -789,8 +807,7 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 <div class="tabs">
   <button class="tab-btn jido-tab active" onclick="switchTab('jido')">🟢 지도호</button>
   <button class="tab-btn gagaho-tab" onclick="switchTab('gagaho')">🟠 가가호</button>
-  <button class="tab-btn charisma-tab" onclick="switchTab('charisma')">🔵 카리스마호</button>
-  <button class="tab-btn charisma2-tab" onclick="switchTab('charisma2')">🟣 카리스마2호</button>
+  <button class="tab-btn charisma-tab" onclick="switchTab('charisma')">🔵 카리스마 1·2호</button>
 </div>
 {tabs_html}
 <p class="foot">
