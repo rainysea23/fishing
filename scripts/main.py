@@ -44,7 +44,8 @@ ALERT_STATE_FILE   = ".alert_state.json"
 KST = timezone(timedelta(hours=9))
 
 # 내 예약 이름 (파란색 ★ 내예약 표시)
-MY_OWN_NAMES = ["류*익", "류*읻"]
+# API는 "류상익님(2)" 실명+님+인원 형식, 일부 화면은 "류*익" 마스킹 형식 — 부분일치로 모두 커버
+MY_OWN_NAMES = ["류상익", "류*익", "류*읻"]
 # 동행자 이름 (이름 그대로 표시)
 COMPANION_NAMES = ["박*교", "박완교", "이*병", "이성백", "이*백", "강*규", "강상규"]
 MY_NAMES = MY_OWN_NAMES + COMPANION_NAMES
@@ -658,7 +659,7 @@ def generate_html(jido_data, gagaho_data, charisma_data, charisma2_data, korean_
             f'<div class="legend">{items}'
             f'<div class="legend-item"><span class="dot" style="background:#ffcdd2;border:1px solid #ef9a9a"></span>마감</div>'
             f'<div class="legend-item"><span class="dot" style="background:#fff9c4;border:2px solid #f9a825"></span>오늘</div>'
-            f'<div class="legend-item"><span class="dot" style="background:#e8eaf6;border:2px solid #3949ab"></span>내 예약</div>'
+            f'<div class="legend-item"><span class="dot" style="background:#e8eaf6;border:3px solid #1a237e"></span>내 예약</div>'
             f'<div class="legend-item"><span style="color:#0277bd;font-weight:bold">🐟 어종</span></div>'
             f'<div class="legend-item">📝 더블클릭·길게누르기 = 메모</div>'
             f'</div>'
@@ -754,10 +755,10 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 .base{{background:#fafafa}} .base .num{{color:#555}}
 .today{{background:#fff9c4!important;border:2px solid #f9a825!important}}
 .today .num{{color:#e65100!important;font-size:1em}}
-.mine{{background:#e8eaf6!important;border:2px solid #3949ab!important}}
+.mine{{background:#e8eaf6!important;border:3px solid #1a237e!important}}
 .mine .num{{color:#1a237e!important}}
 .mybadge{{font-size:.6em;background:#3949ab;color:#fff;border-radius:3px;padding:1px 3px;margin-top:2px;font-weight:bold;line-height:1.4}}
-.boat.mine{{border:2px solid #3949ab!important;font-weight:bold}}
+.boat.mine{{border:3px solid #1a237e!important;font-weight:bold}}
 .companion{{font-size:.6em;background:#f57c00;color:#fff;border-radius:3px;padding:1px 3px;margin-top:1px;line-height:1.4}}
 .sat .num{{color:#1565c0}}
 .sun .num{{color:#b71c1c!important}}
