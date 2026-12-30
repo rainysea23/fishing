@@ -364,8 +364,14 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
                             continue  # 다른 선박 유닛
 
                         # 예약 버튼 — data-schedule_no: 0=미오픈, 양수=오픈
-                        btn = unit.find("button", class_="btn_ship_reservation")
+                        # 만석(예약마감)이면 버튼이 '대기하기'(btn_ship_reservation_awaiter)로 바뀜 —
+                        # 접두 일치로 두 버튼 모두 잡고, 없으면 ul.reservation_detail의 data-schedule_no로 폴백
+                        btn = unit.find("button", class_=re.compile(r"^btn_ship_reservation"))
                         schedule_no = btn.get("data-schedule_no", "0") if btn else "0"
+                        if schedule_no in ("0", ""):
+                            detail = unit.find("ul", class_="reservation_detail")
+                            if detail:
+                                schedule_no = detail.get("data-schedule_no", "0")
 
                         # 남은자리/예약마감/기상악화/점검일 등
                         remain_li = unit.find("li", class_="remain")
@@ -399,14 +405,16 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
                                 api_resp = session.get(api_url, headers=api_headers, timeout=(5, 10))
                                 if api_resp.status_code == 200:
                                     api_data = api_resp.json()
-                                    # 남은자리·상태 (API 값이 HTML보다 정확)
-                                    rem_num = api_data.get("remain_embarkation_num")
-                                    if rem_num is not None:
-                                        remaining = int(rem_num)
-                                        status = "available" if remaining > 0 else "full"
-                                    elif api_data.get("status_code") == "END":
+                                    # 남은자리·상태 (HTML 예약마감 우선 — END 일정은 API remain이
+                                    # 좌석 용량으로 나오는 경우 있음(가가호). HTML이 남은자리일 때만 API로 보정)
+                                    if api_data.get("status_code") == "END" or status == "full":
                                         remaining = 0
                                         status = "full"
+                                    else:
+                                        rem_num = api_data.get("remain_embarkation_num")
+                                        if rem_num is not None:
+                                            remaining = int(rem_num)
+                                            status = "available" if remaining > 0 else "full"
                                     # 어종·낚시종류
                                     fts = [x.get("name", "") for x in (api_data.get("fish_type") or []) if x.get("name")]
                                     fms = [x.get("name", "") for x in (api_data.get("fishing_method") or []) if x.get("name")]
@@ -425,6 +433,18 @@ def _crawl_sunsang24(base_url, reservation_url, label, ship_filter=None):
                                     api_count += 1
                             except Exception:
                                 pass  # API 호출 실패 시 HTML 기반으로만 판단
+
+                        # 어종·낚시종류 폴백 — API 미호출/실패 시 페이지의 li.fishspecies에서 추출
+                        if not fish and not fish_type:
+                            fish_li = unit.find("li", class_="fishspecies")
+                            if fish_li:
+                                txt = fish_li.get_text(" ", strip=True)
+                                txt = re.sub(r"^어종\s*:\s*", "", txt)
+                                parts = [p.strip() for p in txt.split("/") if p.strip()]
+                                if parts:
+                                    fish = parts[0]
+                                    if len(parts) > 1:
+                                        fish_type = ", ".join(parts[1:])
 
                         if date_str not in all_data:
                             all_data[date_str] = {
