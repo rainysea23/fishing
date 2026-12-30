@@ -495,11 +495,20 @@ def _fish_badge_html(fish):
     return f'<span class="b-fish" title="{html.escape(fish)}">🐟{html.escape(first)}</span>'
 
 
-def _boat_row(cls_boat, status_cls, rem, link, my_booking=False, fish=""):
-    """배 한 줄 HTML 생성 (물때는 날짜 옆에 별도 표시, 어종은 배지로 표시)"""
+def _boat_row(cls_boat, status_cls, rem, link, my_booking=False, fish="", companions=None):
+    """배 한 줄 HTML 생성 (물때는 날짜 옆에 별도 표시, 어종은 배지로 표시)
+    동행자는 해당 배 줄 바로 위에 별도 라인으로 표시 — 여러 배 탭에서 어느 배와 가는지 구분되도록"""
     mine_cls  = " mine" if my_booking else ""
     star_html = '<span class="bstar">★</span>' if my_booking else ""
+    comp_html = ""
+    if companions:
+        comp_html = (
+            '<div class="bcomp">'
+            + "".join(f'<span class="companion">{c}</span>' for c in companions)
+            + "</div>"
+        )
     return (
+        comp_html +
         f'<a class="boat {cls_boat} {status_cls}{mine_cls}" href="{link}" target="_blank">'
         f'{star_html}'
         f'<span class="brem">{rem}</span>'
@@ -559,6 +568,7 @@ def gen_boat_month(year, month, today, boat_datas, korean_holidays):
                 rem = status_cls = ""
                 my_booking = False
                 fish = ""
+                boat_comps = []
                 if ds in data:
                     info = data[ds]
                     my_booking = info.get("my_booking", False)
@@ -575,7 +585,9 @@ def gen_boat_month(year, month, today, boat_datas, korean_holidays):
                     else:
                         status_cls = "empty"
                     tide = tide or info.get("tide", "")
-                    companions.extend(info.get("companions", []))
+                    boat_comps = list(info.get("companions", []))
+                    # 과거 날짜(배 줄 미표시)는 기존처럼 셀에 합산 표시 유지
+                    companions.extend(boat_comps)
                 else:
                     status_cls = "empty"
 
@@ -583,14 +595,17 @@ def gen_boat_month(year, month, today, boat_datas, korean_holidays):
                     any_mine = True
                 boat_rows.append(
                     _boat_row(boat["cls"], status_cls, rem,
-                              _res_link(boat_key, year, month, day), my_booking, fish)
+                              _res_link(boat_key, year, month, day), my_booking, fish,
+                              companions=boat_comps)
                 )
 
             if any_mine: cls += " mine"
 
             tide_html      = f'<span class="tide">{tide}</span>' if tide else ""
             hname_html     = f'<span class="hname">{hname}</span>' if hname else ""
-            companion_html = "".join(f'<span class="companion">{c}</span>' for c in companions)
+            # 오늘 이후는 배 줄마다 동행자가 따로 표시되므로 셀 공통 라인은 과거 날짜에만
+            companion_html = ("".join(f'<span class="companion">{c}</span>' for c in companions)
+                              if d < today else "")
 
             boats_html = ""
             if d >= today:
@@ -780,6 +795,7 @@ td{{padding:2px;height:auto;min-height:68px;vertical-align:top}}
 .mybadge{{font-size:.6em;background:#3949ab;color:#fff;border-radius:3px;padding:1px 3px;margin-top:2px;font-weight:bold;line-height:1.4}}
 .boat.mine{{border:3px solid #1a237e!important;font-weight:bold}}
 .companion{{font-size:.6em;background:#f57c00;color:#fff;border-radius:3px;padding:1px 3px;margin-top:1px;line-height:1.4}}
+.bcomp{{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-start}}
 .sat .num{{color:#1565c0}}
 .sun .num{{color:#b71c1c!important}}
 .hday .num{{color:#b71c1c!important}}
