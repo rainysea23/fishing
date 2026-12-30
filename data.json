@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-31T00:09:44.396473+09:00",
-  "last_changed_at": "2026-12-31T00:09:44.396473+09:00",
-  "updated_at": "2026-12-31T00:09:44.396473+09:00",
+  "last_run_at": "2026-12-31T01:08:16.492000+09:00",
+  "last_changed_at": "2026-12-31T01:08:16.492000+09:00",
+  "updated_at": "2026-12-31T01:08:16.492000+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -10296,7 +10296,7 @@
     },
     "20270522": {
       "date": "20270522",
-      "remaining": 19,
+      "remaining": 18,
       "status": "available",
       "tide": "8물",
       "my_booking": false,
@@ -11572,7 +11572,7 @@
     },
     "20270926": {
       "date": "20270926",
-      "remaining": 6,
+      "remaining": 4,
       "status": "available",
       "tide": "2물",
       "my_booking": false,
