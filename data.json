@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2026-12-31T09:09:19.113034+09:00",
-  "last_changed_at": "2026-12-31T09:09:19.113034+09:00",
-  "updated_at": "2026-12-31T09:09:19.113034+09:00",
+  "last_run_at": "2026-12-31T10:02:26.169814+09:00",
+  "last_changed_at": "2026-12-31T10:02:26.169814+09:00",
+  "updated_at": "2026-12-31T10:02:26.169814+09:00",
   "reservations": {
     "20261201": {
       "date": "20261201",
@@ -3987,7 +3987,7 @@
     },
     "20270101": {
       "date": "20270101",
-      "remaining": 20,
+      "remaining": 21,
       "status": "available",
       "tide": "무시",
       "my_booking": false,
@@ -3997,7 +3997,7 @@
     },
     "20270102": {
       "date": "20270102",
-      "remaining": 17,
+      "remaining": 21,
       "status": "available",
       "tide": "1물",
       "my_booking": false,
@@ -4007,7 +4007,7 @@
     },
     "20270103": {
       "date": "20270103",
-      "remaining": 16,
+      "remaining": 18,
       "status": "available",
       "tide": "2물",
       "my_booking": false,
@@ -6409,7 +6409,7 @@
     },
     "20270502": {
       "date": "20270502",
-      "remaining": 19,
+      "remaining": 16,
       "status": "available",
       "tide": "2물",
       "my_booking": false,
@@ -6679,7 +6679,7 @@
     },
     "20270529": {
       "date": "20270529",
-      "remaining": 11,
+      "remaining": 8,
       "status": "available",
       "tide": "무시",
       "my_booking": false,
@@ -6893,7 +6893,7 @@
     },
     "20270619": {
       "date": "20270619",
-      "remaining": 8,
+      "remaining": 7,
       "status": "available",
       "tide": "6물",
       "my_booking": false,
@@ -7654,7 +7654,7 @@
     },
     "20270902": {
       "date": "20270902",
-      "remaining": 16,
+      "remaining": 14,
       "status": "available",
       "tide": "8물",
       "my_booking": false,
@@ -7664,7 +7664,7 @@
     },
     "20270903": {
       "date": "20270903",
-      "remaining": 15,
+      "remaining": 13,
       "status": "available",
       "tide": "9물",
       "my_booking": false,
@@ -7714,7 +7714,7 @@
     },
     "20270908": {
       "date": "20270908",
-      "remaining": 6,
+      "remaining": 2,
       "status": "available",
       "tide": "조금",
       "my_booking": false,
@@ -7744,8 +7744,8 @@
     },
     "20270911": {
       "date": "20270911",
-      "remaining": 0,
-      "status": "full",
+      "remaining": 2,
+      "status": "available",
       "tide": "2물",
       "my_booking": false,
       "companions": [
@@ -8170,7 +8170,7 @@
     },
     "20271023": {
       "date": "20271023",
-      "remaining": 3,
+      "remaining": 2,
       "status": "available",
       "tide": "무시",
       "my_booking": false,
@@ -9952,7 +9952,7 @@
     },
     "20270418": {
       "date": "20270418",
-      "remaining": 19,
+      "remaining": 16,
       "status": "available",
       "tide": "3물",
       "my_booking": false,
@@ -10092,7 +10092,7 @@
     },
     "20270502": {
       "date": "20270502",
-      "remaining": 20,
+      "remaining": 17,
       "status": "available",
       "tide": "2물",
       "my_booking": false,
@@ -10214,7 +10214,7 @@
     },
     "20270514": {
       "date": "20270514",
-      "remaining": 19,
+      "remaining": 16,
       "status": "available",
       "tide": "무시",
       "my_booking": false,
@@ -10224,7 +10224,7 @@
     },
     "20270515": {
       "date": "20270515",
-      "remaining": 16,
+      "remaining": 13,
       "status": "available",
       "tide": "1물",
       "my_booking": true,
@@ -10366,7 +10366,7 @@
     },
     "20270529": {
       "date": "20270529",
-      "remaining": 19,
+      "remaining": 16,
       "status": "available",
       "tide": "무시",
       "my_booking": false,
@@ -12015,7 +12015,7 @@
     },
     "20271108": {
       "date": "20271108",
-      "remaining": 15,
+      "remaining": 13,
       "status": "available",
       "tide": "2물",
       "my_booking": false,
