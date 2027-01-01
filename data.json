@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2027-01-01T23:06:56.553793+09:00",
-  "last_changed_at": "2027-01-01T22:04:28.016434+09:00",
-  "updated_at": "2027-01-01T23:06:56.553793+09:00",
+  "last_run_at": "2027-01-02T00:01:48.482181+09:00",
+  "last_changed_at": "2027-01-02T00:01:48.482181+09:00",
+  "updated_at": "2027-01-02T00:01:48.482181+09:00",
   "reservations": {
     "20270101": {
       "date": "20270101",
@@ -3665,16 +3665,6 @@
     }
   },
   "gagaho_reservations": {
-    "20270101": {
-      "date": "20270101",
-      "remaining": 21,
-      "status": "available",
-      "tide": "무시",
-      "my_booking": false,
-      "companions": [],
-      "fish": "주꾸미, 낙지",
-      "fish_type": "루어, 선상"
-    },
     "20270102": {
       "date": "20270102",
       "remaining": 21,
@@ -4867,16 +4857,6 @@
     }
   },
   "charisma_reservations": {
-    "20270101": {
-      "date": "20270101",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "무시",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
     "20270102": {
       "date": "20270102",
       "remaining": null,
@@ -7314,8 +7294,8 @@
     },
     "20270901": {
       "date": "20270901",
-      "remaining": 0,
-      "status": "full",
+      "remaining": 7,
+      "status": "available",
       "tide": "7물",
       "my_booking": false,
       "companions": [],
@@ -7384,7 +7364,7 @@
     },
     "20270908": {
       "date": "20270908",
-      "remaining": 1,
+      "remaining": 5,
       "status": "available",
       "tide": "조금",
       "my_booking": false,
@@ -7394,8 +7374,8 @@
     },
     "20270909": {
       "date": "20270909",
-      "remaining": 0,
-      "status": "full",
+      "remaining": 5,
+      "status": "available",
       "tide": "무시",
       "my_booking": false,
       "companions": [],
@@ -7628,8 +7608,8 @@
     },
     "20271002": {
       "date": "20271002",
-      "remaining": 1,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "9물",
       "my_booking": false,
       "companions": [],
@@ -8540,16 +8520,6 @@
     }
   },
   "charisma2_reservations": {
-    "20270101": {
-      "date": "20270101",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "무시",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
     "20270102": {
       "date": "20270102",
       "remaining": null,
@@ -11220,8 +11190,8 @@
     },
     "20270925": {
       "date": "20270925",
-      "remaining": 0,
-      "status": "full",
+      "remaining": 8,
+      "status": "available",
       "tide": "1물",
       "my_booking": false,
       "companions": [
@@ -11304,7 +11274,7 @@
     },
     "20271003": {
       "date": "20271003",
-      "remaining": 11,
+      "remaining": 7,
       "status": "available",
       "tide": "10물",
       "my_booking": false,
@@ -11357,7 +11327,7 @@
     },
     "20271008": {
       "date": "20271008",
-      "remaining": 15,
+      "remaining": 13,
       "status": "available",
       "tide": "무시",
       "my_booking": false,
@@ -11439,8 +11409,8 @@
     },
     "20271016": {
       "date": "20271016",
-      "remaining": 2,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "8물",
       "my_booking": true,
       "companions": [
@@ -11583,8 +11553,8 @@
     },
     "20271030": {
       "date": "20271030",
-      "remaining": 4,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "8물",
       "my_booking": false,
       "companions": [
