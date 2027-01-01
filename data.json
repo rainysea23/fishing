@@ -1,7 +1,7 @@
 {
-  "last_run_at": "2027-01-02T01:06:12.167649+09:00",
-  "last_changed_at": "2027-01-02T01:06:12.167649+09:00",
-  "updated_at": "2027-01-02T01:06:12.167649+09:00",
+  "last_run_at": "2027-01-02T02:06:36.381191+09:00",
+  "last_changed_at": "2027-01-02T02:06:36.381191+09:00",
+  "updated_at": "2027-01-02T02:06:36.381191+09:00",
   "reservations": {
     "20270101": {
       "date": "20270101",
@@ -6189,7 +6189,7 @@
     },
     "20270515": {
       "date": "20270515",
-      "remaining": 16,
+      "remaining": 12,
       "status": "available",
       "tide": "1물",
       "my_booking": false,
@@ -6471,8 +6471,8 @@
     },
     "20270612": {
       "date": "20270612",
-      "remaining": 3,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "조금",
       "my_booking": false,
       "companions": [
@@ -6616,7 +6616,7 @@
     },
     "20270626": {
       "date": "20270626",
-      "remaining": 8,
+      "remaining": 3,
       "status": "available",
       "tide": "13물",
       "my_booking": false,
@@ -7628,7 +7628,7 @@
     },
     "20271004": {
       "date": "20271004",
-      "remaining": 9,
+      "remaining": 7,
       "status": "available",
       "tide": "11물",
       "my_booking": false,
@@ -11190,7 +11190,7 @@
     },
     "20270925": {
       "date": "20270925",
-      "remaining": 4,
+      "remaining": 2,
       "status": "available",
       "tide": "1물",
       "my_booking": false,
@@ -11274,8 +11274,8 @@
     },
     "20271003": {
       "date": "20271003",
-      "remaining": 7,
-      "status": "available",
+      "remaining": 0,
+      "status": "full",
       "tide": "10물",
       "my_booking": false,
       "companions": [],
@@ -11421,7 +11421,7 @@
     },
     "20271017": {
       "date": "20271017",
-      "remaining": 16,
+      "remaining": 14,
       "status": "available",
       "tide": "9물",
       "my_booking": false,
@@ -11766,7 +11766,7 @@
     },
     "20271120": {
       "date": "20271120",
-      "remaining": 13,
+      "remaining": 11,
       "status": "available",
       "tide": "조금",
       "my_booking": false,
