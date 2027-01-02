@@ -1,168 +1,8 @@
 {
-  "last_run_at": "2027-01-02T19:03:17.382430+09:00",
+  "last_run_at": "2027-01-02T20:06:17.156321+09:00",
   "last_changed_at": "2027-01-02T19:03:17.382430+09:00",
-  "updated_at": "2027-01-02T19:03:17.382430+09:00",
+  "updated_at": "2027-01-02T20:06:17.156321+09:00",
   "reservations": {
-    "20270109": {
-      "date": "20270109",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "8물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270110": {
-      "date": "20270110",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "9물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270111": {
-      "date": "20270111",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "10물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270112": {
-      "date": "20270112",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "11물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270113": {
-      "date": "20270113",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "한객기",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270114": {
-      "date": "20270114",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "대객기",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270115": {
-      "date": "20270115",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "조금",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270116": {
-      "date": "20270116",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "무시",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270125": {
-      "date": "20270125",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "9물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270126": {
-      "date": "20270126",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "10물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270127": {
-      "date": "20270127",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "11물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270128": {
-      "date": "20270128",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "한객기",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270129": {
-      "date": "20270129",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "대객기",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270130": {
-      "date": "20270130",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "조금",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270131": {
-      "date": "20270131",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "무시",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
-    "20270201": {
-      "date": "20270201",
-      "remaining": null,
-      "status": "no_data",
-      "tide": "1물",
-      "my_booking": false,
-      "companions": [],
-      "fish": "",
-      "fish_type": ""
-    },
     "20270101": {
       "date": "20270101",
       "remaining": null,
@@ -243,6 +83,86 @@
       "fish": "",
       "fish_type": ""
     },
+    "20270109": {
+      "date": "20270109",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "8물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270110": {
+      "date": "20270110",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "9물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270111": {
+      "date": "20270111",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "10물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270112": {
+      "date": "20270112",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "11물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270113": {
+      "date": "20270113",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "한객기",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270114": {
+      "date": "20270114",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "대객기",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270115": {
+      "date": "20270115",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "조금",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270116": {
+      "date": "20270116",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "무시",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
     "20270117": {
       "date": "20270117",
       "remaining": null,
@@ -318,6 +238,86 @@
       "remaining": null,
       "status": "no_data",
       "tide": "8물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270125": {
+      "date": "20270125",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "9물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270126": {
+      "date": "20270126",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "10물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270127": {
+      "date": "20270127",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "11물",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270128": {
+      "date": "20270128",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "한객기",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270129": {
+      "date": "20270129",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "대객기",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270130": {
+      "date": "20270130",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "조금",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270131": {
+      "date": "20270131",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "무시",
+      "my_booking": false,
+      "companions": [],
+      "fish": "",
+      "fish_type": ""
+    },
+    "20270201": {
+      "date": "20270201",
+      "remaining": null,
+      "status": "no_data",
+      "tide": "1물",
       "my_booking": false,
       "companions": [],
       "fish": "",
